@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة الاختبارات الخاصة بالمهندس نصر فارس</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #0f3d5e;
+      --accent: #1d70b8;
+      --success: #1b7f4b;
+      --danger: #b42318;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      padding: 24px 16px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.65rem; }
+    header p { margin: 0; opacity: 0.92; font-size: 0.95rem; }
+    .container { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.92rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+      font-family: inherit;
+    }
+    .question {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #fafbfd;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .question h3 { margin: 0 0 10px; font-size: 1rem; color: var(--primary); }
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 6px;
+      border: 1px solid transparent;
+    }
+    .option:hover { background: #eef4fa; border-color: #cbd5e1; }
+    .option input { width: auto; margin: 0; }
+    .essay-lines {
+      display: none;
+      margin-top: 10px;
+    }
+    .essay-line {
+      height: 28px;
+      border-bottom: 1px dashed #6b7280;
+    }
+    .print-header {
+      display: none;
+      border: 2px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+    .print-header h2 {
+      margin: 0 0 6px;
+      text-align: center;
+      color: var(--primary);
+      font-size: 1.35rem;
+    }
+    .print-meta {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .print-field {
+      border-bottom: 1px dotted #374151;
+      padding-bottom: 4px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    button:hover { opacity: 0.92; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-secondary { background: #4b5563; color: #fff; }
+    .btn-print { background: #0f3d5e; color: #fff; }
+    .result-box {
+      display: none;
+      border-right: 5px solid var(--success);
+      background: #ecfdf3;
+      padding: 16px;
+      border-radius: 8px;
+      margin-top: 16px;
+    }
+    .muted { color: var(--muted); font-size: 0.88rem; }
+    footer { text-align: center; color: var(--muted); padding: 24px 12px; font-size: 0.88rem; }
+
+    /* تنسيق الطباعة المباشرة */
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+    @media print {
+      body { background: #fff; color: #000; font-size: 11pt; }
+      header, .no-print, .actions, .result-box, footer { display: none !important; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .card {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+      }
+      .print-header { display: block !important; }
+      .question {
+        background: #fff !important;
+        border: 1px solid #cbd5e1;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+      }
+      .option {
+        padding: 3px 6px;
+        margin-bottom: 2px;
+      }
+      .essay-textarea { display: none !important; }
+      .essay-lines { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>منصة الاختبارات الخاصة بالمهندس نصر فارس</h1>
+    <p>البرمجة والذكاء الاصطناعي وتكنولوجيا المعلومات (ICT) — تسجيل تلقائي للإجابات والدرجات + طباعة مباشرة</p>
+  </header>
+
+  <main class="container">
+    <section class="card no-print">
+      <h2>بيانات الطالب والاختبار</h2>
+      <div class="grid">
+        <div>
+          <label for="studentName">اسم الطالب الثلاثي</label>
+          <input id="studentName" type="text" placeholder="مثال: أحمد محمود حسن" required />
+        </div>
+        <div>
+          <label for="gradeLevel">الصف الدراسي</label>
+          <select id="gradeLevel">
+            <option value="الصف الأول الإعدادي">الصف الأول الإعدادي</option>
+            <option value="الصف الثاني الإعدادي">الصف الثاني الإعدادي</option>
+            <option value="الصف الثالث الإعدادي">الصف الثالث الإعدادي</option>
+            <option value="الصف الأول الثانوي">الصف الأول الثانوي</option>
+            <option value="الصف الثاني الثانوي">الصف الثاني الثانوي</option>
+            <option value="الصف الثاني بكالوريا">الصف الثاني بكالوريا</option>
+          </select>
+        </div>
+        <div>
+          <label for="examSelect">اختر الاختبار</label>
+          <select id="examSelect"></select>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="print-header">
+        <h2>منصة الاختبارات — م. نصر فارس</h2>
+        <div style="text-align:center; font-size:0.95rem;" id="printExamTitle"></div>
+        <div class="print-meta">
+          <div class="print-field">اسم الطالب: <span id="printStudentName"></span></div>
+          <div class="print-field">الصف: <span id="printGrade"></span></div>
+          <div class="print-field">الدرجة: &nbsp;&nbsp;&nbsp;&nbsp; / <span id="printTotal"></span></div>
+        </div>
+      </div>
+
+      <h2 id="examTitle" class="no-print">أسئلة الاختبار</h2>
+      <p id="examMeta" class="muted no-print"></p>
+      <form id="examForm">
+        <div id="questionsContainer"></div>
+        <div class="actions">
+          <button type="submit" class="btn-primary">تسليم الاختبار وحساب الدرجة</button>
+          <button type="button" id="printExamBtn" class="btn-print">طباعة الاختبار مباشرة (مع أسطر الإجابة)</button>
+          <button type="button" id="downloadCsvBtn" class="btn-success">تحميل سجل الدرجات (CSV / Excel)</button>
+          <button type="button" id="downloadXmlBtn" class="btn-secondary">تصدير نسخة (XML)</button>
+        </div>
+      </form>
+
+      <div id="resultBox" class="result-box"></div>
+    </section>
+  </main>
+
+  <footer>
+    تواصل المعلم: nonaserfares1974@gmail.com | واتساب: 01092199600
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
