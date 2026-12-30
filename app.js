@@ -172,9 +172,19 @@ function toCsv(rows) {
 }
 
 function toXml(rows) {
-  const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  const items = rows.map(r => `
+ const esc = s => String(s ?? "")
+  .replace(/&/g, "&amp;")
+  .replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;")
+  .replace(/"/g, "&quot;");
+
+const items = rows.map(r => `
   <submission>
+    <timestamp>${esc(r.timestamp)}</timestamp>
+  </submission>`).join("\n");
+
+const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<submissions>\n${items}\n</submissions>`;
+  
     <timestamp>${esc(r.timestamp)}</timestamp>
     <studentName>${esc(r.studentName)}</studentName>
     <grade>${esc(r.grade)}</grade>
