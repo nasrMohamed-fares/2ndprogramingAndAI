@@ -167,8 +167,7 @@ function toCsv(rows) {
       r.score, r.totalAuto, r.total, r.percentage + "%", JSON.stringify(r.answers)
     ].map(escape).join(","));
   }
-  return "﻿" + lines.join("
-");
+return "\uFEFF" + lines.join("\n");
 }
 
 function toXml(rows) {
